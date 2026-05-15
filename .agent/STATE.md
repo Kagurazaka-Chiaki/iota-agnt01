@@ -1,9 +1,9 @@
 # Agent State
 
-Current batch: `.agent/batches/ready/batch-009-initial-commit.md`
+Current batch: `.agent/batches/ready/batch-013-checkpoint-control-plane-history.md`
 Current task: none
-Last successful task: T009
-Last run: 2026-04-29 T009 initial commit
+Last successful task: T013
+Last run: 2026-05-15 T013 checkpoint control plane history
 
 ## Mode
 
@@ -11,7 +11,7 @@ Last run: 2026-04-29 T009 initial commit
 - no dependency install
 - no git push
 - no `git add .`
-- local checkpoint commits are governed by `.agent/GIT_POLICY.md`
+- local checkpoint commits are governed by `.agent/policies/GIT_POLICY.md`
 - active batch only
 
 ## Notes

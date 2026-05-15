@@ -20,7 +20,7 @@ Read-only files:
 2. Make the smallest safe change.
 3. Run allowed checks.
 4. Update `.agent/RUNLOG.md`.
-5. Create a local checkpoint commit if `.agent/GIT_POLICY.md` conditions are met.
+5. Create a local checkpoint commit if `.agent/policies/GIT_POLICY.md` conditions are met.
 
 ## Success Criteria
 
@@ -42,7 +42,7 @@ git diff -- path/to/file.md
 
 - Do not modify files outside Scope.
 - Do not run `git push`.
-- Do not stage or commit files unless `.agent/GIT_POLICY.md` conditions are met.
+- Do not stage or commit files unless `.agent/policies/GIT_POLICY.md` conditions are met.
 - Do not install dependencies.
 - Do not delete files.
 

@@ -7,13 +7,13 @@ It should summarize the current state without replacing `.agent/STATE.md`, `.age
 ## Current Snapshot
 
 Active batch:
-- `.agent/batches/ready/batch-009-initial-commit.md` (completed)
+- `.agent/batches/ready/batch-011-reorganize-agent-policies.md` (completed)
 
 Current task:
 - none
 
 Last successful task:
-- `T009`
+- `T011`
 
 Known blockers:
 - none recorded
@@ -23,7 +23,7 @@ Known blockers:
 1. `AGENTS.md`
 2. `.agent/RULES.md`
 3. `.agent/STOP_CONDITIONS.md`
-4. `.agent/GIT_POLICY.md`
+4. `.agent/policies/GIT_POLICY.md`
 5. `.agent/SKILLS.md`
 6. `.agent/AI_REVIEW.md`
 7. `.agent/METAPLAN.md`
@@ -46,3 +46,5 @@ Known blockers:
 - `README.en.md` has been added and README files include language links.
 - Chinese and English README root directory lists are aligned.
 - Initial local commit has been created for the meta agent harness.
+- Agent policy files now live under `.agent/policies/`.
+- Root `CHANGELOG.md` has been added.

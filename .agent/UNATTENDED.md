@@ -43,7 +43,7 @@ Do not attempt a sleep-length unattended run unless:
 - At least one full task chain is decision-complete.
 - Each task has `Scope`, `Success Criteria`, `Checks`, `Do Not`, and `Fallback`.
 - Allowed checks are clear and can run without secrets or paid services.
-- Commit cadence is clear and `.agent/GIT_POLICY.md` can be followed.
+- Commit cadence is clear and `.agent/policies/GIT_POLICY.md` can be followed.
 - AI review cadence is clear and `.agent/AI_REVIEW.md` can be followed.
 - Failure retry threshold is explicit.
 - `.agent/RUNLOG.md` and archive files can stay readable under the 800-1000 line soft limit.

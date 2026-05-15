@@ -31,6 +31,7 @@
 ```text
 README.md
 README.en.md
+CHANGELOG.md
 AGENTS.md
 LICENSE
 .agent/
@@ -40,9 +41,9 @@ LICENSE
 
 ## 控制面组成
 
-`.agent/` 中的核心文件定义运行约束、停止条件、批次、任务、日志、阻塞和复查流程。额外的 `CHECKS`、`DECISIONS`、`HANDOFF`、`UNATTENDED`、`GIT_POLICY` 文件提供通用协议。
+`.agent/` 中的核心文件定义运行约束、停止条件、批次、任务、日志、阻塞和复查流程。额外的 `CHECKS`、`DECISIONS`、`HANDOFF`、`UNATTENDED` 和 `policies/` 文件提供通用协议。
 
-默认允许 Agent 在满足 `.agent/GIT_POLICY.md` 审计条件后创建本地 checkpoint commit。默认仍然禁止 Agent 推送、安装依赖、联网、读取密钥、破坏性 git 操作或删除文件；只有 active batch 和 active task 明确授权时才可以越过默认限制。
+默认允许 Agent 在满足 `.agent/policies/GIT_POLICY.md` 审计条件后创建本地 checkpoint commit。默认仍然禁止 Agent 推送、安装依赖、联网、读取密钥、破坏性 git 操作或删除文件；只有 active batch 和 active task 明确授权时才可以越过默认限制。
 
 ## `.agent/` 目录结构
 
@@ -50,7 +51,6 @@ LICENSE
 .agent/
   RULES.md              # 运行权限和边界
   STOP_CONDITIONS.md    # 必须停止、阻塞或交给人类判断的条件
-  GIT_POLICY.md         # 本地 checkpoint commit 规则；禁止 push
   AI_REVIEW.md          # batch/checkpoint 后的 AI 审查规则
   SKILLS.md             # 项目内 skill registry
   CHECKS.md             # 通用检查原则和失败记录格式
@@ -67,6 +67,7 @@ LICENSE
   skills/               # active / proposed / archive / templates
   logs/                 # 长日志分片和结构化运行记录
   reports/              # 人工复查报告
+  policies/             # Git、C++ style 等可复用 policy
   prompts/              # 给 Codex / agent 的启动、拆分、运行、复查提示词
   schemas/              # task 和 batch 文件结构说明
 ```
@@ -79,7 +80,7 @@ LICENSE
    - `AGENTS.md`
    - `.agent/RULES.md`
    - `.agent/METAPLAN.md`
-   - `.agent/GIT_POLICY.md`
+   - `.agent/policies/GIT_POLICY.md`
    - `.agent/UNATTENDED.md`
    - `.agent/SKILLS.md`
    - `.agent/AI_REVIEW.md`

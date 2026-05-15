@@ -12,7 +12,7 @@ Read:
 
 - `.agent/RULES.md`
 - `.agent/STOP_CONDITIONS.md`
-- `.agent/GIT_POLICY.md`
+- `.agent/policies/GIT_POLICY.md`
 - `.agent/SKILLS.md`
 - `.agent/AI_REVIEW.md`
 - `.agent/METAPLAN.md`
@@ -22,6 +22,7 @@ Read:
 Read when relevant:
 
 - `.agent/CHECKS.md` — check principles and failure records
+- `.agent/policies/CXX_STYLE_POLICY.md` — C++ naming and baseline style policy
 - `.agent/DECISIONS.md` — durable control-plane decisions
 - `.agent/HANDOFF.md` — interrupted-run recovery snapshot
 - `.agent/UNATTENDED.md` — optional long-running session protocol
@@ -53,9 +54,11 @@ Read when relevant:
 ## Audit Files
 
 - `.agent/RUNLOG.md`
-- `.agent/logs/` — detailed run shards
+- `.agent/history/runlog/` — archived factual RUNLOG summaries
+- `.agent/logs/` — detailed long-form run shards
 - `.agent/BLOCKERS.md`
 - `.agent/CHECKS.md`
+- `.agent/policies/` — Git, C++ style, and other reusable policies
 - `.agent/DECISIONS.md`
 - `.agent/SKILLS.md`
 - `.agent/AI_REVIEW.md`

@@ -8,7 +8,7 @@ Status: READY
 - no dependency install
 - no git push
 - no `git add .`
-- checkpoint commits governed by `.agent/GIT_POLICY.md`
+- checkpoint commits governed by `.agent/policies/GIT_POLICY.md`
 - active batch only
 
 ## Max Tasks

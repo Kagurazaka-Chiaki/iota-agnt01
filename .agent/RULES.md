@@ -32,7 +32,7 @@ The agent may:
 - update `.agent/BLOCKERS.md`
 - update `.agent/STATE.md` with factual progress
 - move task files between `.agent/tasks/ready/`, `.agent/tasks/doing/`, `.agent/tasks/done/`, and `.agent/tasks/blocked/` when the active batch permits it
-- create local checkpoint commits when `.agent/GIT_POLICY.md` conditions are met
+- create local checkpoint commits when `.agent/policies/GIT_POLICY.md` conditions are met
 - create proposed project skills under `.agent/skills/proposed/` when the active task permits it
 - create AI review reports under `.agent/reports/` at batch/checkpoint gates
 
@@ -43,7 +43,7 @@ The agent must not:
 - run `git push`
 - run `git add .`
 - run destructive git commands
-- stage or commit files unless `.agent/GIT_POLICY.md` conditions are met
+- stage or commit files unless `.agent/policies/GIT_POLICY.md` conditions are met
 - install dependencies
 - run package managers unless explicitly allowed
 - access files outside the repository

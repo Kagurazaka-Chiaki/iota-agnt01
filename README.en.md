@@ -31,6 +31,7 @@ This repository root should stay limited to project-neutral entry files and rele
 ```text
 README.md
 README.en.md
+CHANGELOG.md
 AGENTS.md
 LICENSE
 .agent/
@@ -40,9 +41,9 @@ All agent capabilities, protocols, templates, queues, logs, and review files liv
 
 ## Control Plane
 
-The core files under `.agent/` define runtime boundaries, stop conditions, batches, tasks, logs, blockers, and review flow. Additional files such as `CHECKS`, `DECISIONS`, `HANDOFF`, `UNATTENDED`, and `GIT_POLICY` provide reusable protocols.
+The core files under `.agent/` define runtime boundaries, stop conditions, batches, tasks, logs, blockers, and review flow. Additional files such as `CHECKS`, `DECISIONS`, `HANDOFF`, `UNATTENDED`, and `policies/` provide reusable protocols.
 
-By default, the agent may create local checkpoint commits after satisfying `.agent/GIT_POLICY.md`. It must still not push, install dependencies, access the network, read secrets, run destructive git commands, or delete files unless the active batch and task explicitly allow it.
+By default, the agent may create local checkpoint commits after satisfying `.agent/policies/GIT_POLICY.md`. It must still not push, install dependencies, access the network, read secrets, run destructive git commands, or delete files unless the active batch and task explicitly allow it.
 
 ## `.agent/` Structure
 
@@ -50,7 +51,6 @@ By default, the agent may create local checkpoint commits after satisfying `.age
 .agent/
   RULES.md              # runtime permissions and boundaries
   STOP_CONDITIONS.md    # conditions that require stopping, blocking, or human judgment
-  GIT_POLICY.md         # local checkpoint commit policy; push is forbidden
   AI_REVIEW.md          # AI review rules after batches/checkpoints
   SKILLS.md             # project-local skill registry
   CHECKS.md             # generic check principles and failure-record format
@@ -67,6 +67,7 @@ By default, the agent may create local checkpoint commits after satisfying `.age
   skills/               # active / proposed / archive / templates
   logs/                 # long log shards and structured run records
   reports/              # human and AI review reports
+  policies/             # reusable policies such as Git and C++ style
   prompts/              # bootstrap, split, run, and review prompts for Codex / agents
   schemas/              # task and batch file shape documentation
 ```
@@ -79,7 +80,7 @@ By default, the agent may create local checkpoint commits after satisfying `.age
    - `AGENTS.md`
    - `.agent/RULES.md`
    - `.agent/METAPLAN.md`
-   - `.agent/GIT_POLICY.md`
+   - `.agent/policies/GIT_POLICY.md`
    - `.agent/UNATTENDED.md`
    - `.agent/SKILLS.md`
    - `.agent/AI_REVIEW.md`

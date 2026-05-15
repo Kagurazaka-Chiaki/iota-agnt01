@@ -50,7 +50,7 @@ git diff --stat
 git diff
 ```
 
-After staging under `.agent/GIT_POLICY.md`, inspect:
+After staging under `.agent/policies/GIT_POLICY.md`, inspect:
 
 ```bash
 git diff --cached --stat

@@ -1,8 +1,8 @@
 # Logs
 
-This folder stores detailed run logs, long-form notes, and structured records that would make `.agent/RUNLOG.md` too large.
+This folder stores detailed run logs, long-form notes, and structured records that are too verbose for `.agent/RUNLOG.md`.
 
-Use `.agent/RUNLOG.md` as the index and recent-summary file. When a run needs more detail, create a shard here.
+Use `.agent/RUNLOG.md` as the factual index and recent-summary file. Archive older factual runlog summaries in `.agent/history/runlog/`; create shards here only for extra detail.
 
 Suggested names:
 

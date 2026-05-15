@@ -24,7 +24,7 @@ These conditions require the agent to stop, record the reason, and avoid further
 ## Git Risk
 
 - A task requires `git push`, `git pull`, `git fetch`, `git reset --hard`, `git clean`, `git rebase`, or overwriting the working tree.
-- A task requires staging or committing files without satisfying `.agent/GIT_POLICY.md`.
+- A task requires staging or committing files without satisfying `.agent/policies/GIT_POLICY.md`.
 - The working tree contains unrelated changes that would be mixed into the task result.
 
 ## Verification Risk

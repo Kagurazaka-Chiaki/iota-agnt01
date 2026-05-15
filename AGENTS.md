@@ -20,7 +20,7 @@ Before acting, the agent must read:
 
 1. `.agent/RULES.md`
 2. `.agent/STOP_CONDITIONS.md`
-3. `.agent/GIT_POLICY.md`
+3. `.agent/policies/GIT_POLICY.md`
 4. `.agent/SKILLS.md`
 5. `.agent/AI_REVIEW.md`
 6. `.agent/METAPLAN.md`
@@ -35,7 +35,7 @@ Before acting, the agent must read:
 - Respect task scope exactly.
 - Record actual work in `.agent/RUNLOG.md`.
 - Record uncertainty or blockers in `.agent/BLOCKERS.md`.
-- Create local checkpoint commits when `.agent/GIT_POLICY.md` conditions are met.
+- Create local checkpoint commits when `.agent/policies/GIT_POLICY.md` conditions are met.
 - Create proposed skills only when task scope permits; never activate skills without review and human acceptance.
 - Produce AI review reports at batch/checkpoint gates.
 - Continue after local blockers when safe.
@@ -48,7 +48,7 @@ The agent must not:
 
 - run `git push`
 - run destructive git commands
-- stage or commit files unless `.agent/GIT_POLICY.md` conditions are met
+- stage or commit files unless `.agent/policies/GIT_POLICY.md` conditions are met
 - install packages or dependencies
 - access paths outside the repository
 - delete files without explicit task permission
@@ -64,7 +64,7 @@ The agent may:
 - read repository files
 - edit files explicitly listed in task scope
 - create files explicitly required by a task
-- create local checkpoint commits under `.agent/GIT_POLICY.md`
+- create local checkpoint commits under `.agent/policies/GIT_POLICY.md`
 - create proposed skills under `.agent/skills/proposed/` when explicitly in scope
 - run safe read-only commands such as:
   - `git status`

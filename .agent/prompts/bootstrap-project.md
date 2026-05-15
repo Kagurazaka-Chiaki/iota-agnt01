@@ -8,12 +8,12 @@ Create or update the `.agent/` workspace for this project.
 Do not modify business code.
 Do not install dependencies.
 Do not push.
-Create a local checkpoint commit only if `.agent/GIT_POLICY.md` conditions are met.
+Create a local checkpoint commit only if `.agent/policies/GIT_POLICY.md` conditions are met.
 
 Create the following if missing:
 - `.agent/RULES.md`
 - `.agent/STOP_CONDITIONS.md`
-- `.agent/GIT_POLICY.md`
+- `.agent/policies/GIT_POLICY.md`
 - `.agent/SKILLS.md`
 - `.agent/AI_REVIEW.md`
 - `.agent/CHECKS.md`

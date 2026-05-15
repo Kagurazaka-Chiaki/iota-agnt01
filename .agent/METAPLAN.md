@@ -48,9 +48,9 @@ It does not define project goals directly. It defines the rules for managing goa
    - Optional protocol for long-running sessions.
    - Disabled unless an active batch explicitly enables it.
 
-11. `.agent/GIT_POLICY.md`
-   - Local checkpoint commit policy.
-   - Allows audited local commits and forbids push.
+11. `.agent/policies/`
+   - Reusable policy documents such as Git checkpoint rules and C++ style.
+   - `GIT_POLICY.md` allows audited local commits and forbids push.
 
 12. `.agent/STATE.md`
    - Current execution state.
@@ -71,11 +71,15 @@ It does not define project goals directly. It defines the rules for managing goa
 16. `.agent/RUNLOG.md`
    - Factual index and recent-summary record of executed work.
 
-17. `.agent/BLOCKERS.md`
+17. `.agent/history/runlog/`
+   - Archived factual `RUNLOG.md` entries split by task range.
+   - Keeps the main runlog compact while preserving audit history.
+
+18. `.agent/BLOCKERS.md`
    - Factual record of skipped or unsafe work.
 
-18. `.agent/logs/`
-   - Detailed run shards when `RUNLOG.md` would become too long.
+19. `.agent/logs/`
+   - Detailed long-form run shards and notes that are too verbose for `RUNLOG.md`.
 
 ## Task Granularity Rules
 
@@ -111,7 +115,7 @@ Long-running text files should stay easy to review.
 
 - Treat 800-1000 lines as a soft limit for primary control files.
 - Keep `.agent/RUNLOG.md`, planning files, history files, and TODO-style files as indexes plus recent summaries.
-- Move detailed run records into `.agent/logs/`, review outputs into `.agent/reports/`, and historical task or batch artifacts into their archive folders.
+- Move archived factual runlog entries into `.agent/history/runlog/`, detailed long-form run notes into `.agent/logs/`, review outputs into `.agent/reports/`, and historical task or batch artifacts into their archive folders.
 - When sharding, leave a clear index entry pointing to the detailed file.
 
 ## Batch Rules
