@@ -7,16 +7,29 @@ It should summarize the current state without replacing `.agent/STATE.md`, `.age
 ## Current Snapshot
 
 Active batch:
-- `.agent/batches/ready/batch-011-reorganize-agent-policies.md` (completed)
+- `.agent/batches/ready/batch-015-enforce-git-policy-hooks.md` (completed)
 
 Current task:
 - none
 
 Last successful task:
-- `T011`
+- `T015`
 
 Known blockers:
-- none recorded
+- `2026-05-16 - unscoped-git-policy-hook-request` resolved by explicit T015 activation.
+
+Uncommitted changes:
+- `.agent/RUNLOG.md`
+- `.agent/STATE.md`
+- `.agent/BLOCKERS.md`
+- `.agent/policies/GIT_POLICY.md`
+- `.agent/reports/ai-review-20260516-batch-015.md`
+- `.githooks/`
+- `.agent/batches/ready/batch-015-enforce-git-policy-hooks.md`
+- `.agent/tasks/ready/T015-enforce-git-policy-hooks.md`
+- `.agent/batches/ready/batch-014-archive-spec-kit-notes.md`
+- `.agent/history/research/`
+- `.agent/tasks/ready/T014-archive-spec-kit-notes.md`
 
 ## Recovery Order
 
@@ -48,3 +61,12 @@ Known blockers:
 - Initial local commit has been created for the meta agent harness.
 - Agent policy files now live under `.agent/policies/`.
 - Root `CHANGELOG.md` has been added.
+- T012 split older RUNLOG entries into `.agent/history/runlog/`.
+- T013 created local checkpoint commit `827668f chore(agent): checkpoint policy and runlog history`.
+- T014 archived root `prompt.md` into `.agent/history/research/spec-kit-analysis-20260515.md` and removed the root file.
+- The archived Spec Kit comparison table was reformatted into section-based Markdown for readability.
+- No Spec Kit integration has been promoted into active policy or workflow yet.
+- T015 was activated by explicit user decision to make Git policy a hard local constraint for other agents.
+- T015 added tracked Git hooks under `.githooks/` and configured `core.hooksPath` to `.githooks`.
+- `sh` is not on the PowerShell PATH, but hooks were verified with Git for Windows shell at `D:\Git\bin\sh.exe`.
+- T015 AI review report is `.agent/reports/ai-review-20260516-batch-015.md` with `pass-with-notes`.

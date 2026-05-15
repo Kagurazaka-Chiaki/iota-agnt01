@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "git-policy pre-push: pushes are forbidden for repository agents by default." >&2
+echo "A human must publish, push, tag, deploy, or change remotes outside the agent workflow." >&2
+exit 1

@@ -1,9 +1,9 @@
 # Agent State
 
-Current batch: `.agent/batches/ready/batch-013-checkpoint-control-plane-history.md`
+Current batch: `.agent/batches/ready/batch-015-enforce-git-policy-hooks.md`
 Current task: none
-Last successful task: T013
-Last run: 2026-05-15 T013 checkpoint control plane history
+Last successful task: T015
+Last run: 2026-05-16 T015 enforce Git policy hooks
 
 ## Mode
 

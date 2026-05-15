@@ -335,6 +335,24 @@ Confirm:
 
 The agent must never push. Publishing, pushing, tagging, deploying, or changing remotes is a human decision.
 
+## Hook Enforcement
+
+This repository tracks Git hooks in `.githooks/` to make the policy executable for local agent work.
+
+Local clones that accept this policy must activate the hooks:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The hooks are conservative enforcement gates:
+
+- `pre-commit` blocks staged secrets, environment files, common build artifacts, undeclared deletions, and hook/policy changes without audit-log updates.
+- `commit-msg` requires Conventional Commits style and blocks vague commit subjects or AI/tool metadata trailers.
+- `pre-push` blocks pushes by default because publishing is always a human decision.
+
+These hooks do not replace human review. Passing a hook only means the implemented local checks did not find a policy violation.
+
 ## Repository-Specific Rules
 
 Keep repository-specific exceptions short and explicit.

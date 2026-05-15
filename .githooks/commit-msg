@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+msg_file="${1:-}"
+[ -n "$msg_file" ] || {
+  echo "git-policy commit-msg: missing commit message file" >&2
+  exit 1
+}
+
+subject="$(sed -n '1p' "$msg_file" | tr -d '\r')"
+
+case "$subject" in
+  feat:*|feat"("*"):"*|fix:*|fix"("*"):"*|docs:*|docs"("*"):"*|style:*|style"("*"):"*|refactor:*|refactor"("*"):"*|perf:*|perf"("*"):"*|test:*|test"("*"):"*|build:*|build"("*"):"*|ci:*|ci"("*"):"*|chore:*|chore"("*"):"*|revert:*|revert"("*"):"*)
+    ;;
+  *)
+    echo "git-policy commit-msg: use Conventional Commits, e.g. chore(agent): update git hooks" >&2
+    exit 1
+    ;;
+esac
+
+case "$subject" in
+  *" codex"*|*" Codex"*|*" AI"*|*" ai"*|*"assistant"*|*"Assistant"*|*"GPT"*|*"model"*|*"tool"*|*"misc"*|*"wip"*|*"WIP"*|*"update"|*"fix"|*"done")
+    echo "git-policy commit-msg: message is vague or includes forbidden AI/tool metadata" >&2
+    exit 1
+    ;;
+esac
+
+if grep -Eiq '^(Co-authored-by|Signed-off-by|Generated-by|Assisted-by):.*(codex|assistant|ai|gpt|model|tool)' "$msg_file"; then
+  echo "git-policy commit-msg: AI/tool assistance trailers are forbidden" >&2
+  exit 1
+fi
+
+exit 0

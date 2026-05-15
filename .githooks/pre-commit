@@ -1,0 +1,71 @@
+#!/bin/sh
+set -eu
+
+fail() {
+  echo "git-policy pre-commit: $*" >&2
+  exit 1
+}
+
+warn() {
+  echo "git-policy pre-commit: $*" >&2
+}
+
+git rev-parse --git-dir >/dev/null 2>&1 || exit 0
+
+staged_names="$(git diff --cached --name-only)"
+staged_status="$(git diff --cached --name-status)"
+
+[ -n "$staged_names" ] || exit 0
+
+case "$staged_names" in
+  *".env"|*".env."*|*"*.pem"*|*"*.key"*|*"*.p12"*|*"*.pfx"*)
+    fail "staged changes include a secret or environment-like file"
+    ;;
+esac
+
+printf '%s\n' "$staged_names" | while IFS= read -r path; do
+  case "$path" in
+    build/*|out/*|dist/*|.cache/*|.tmp/*|temp/*|tmp/*|node_modules/*|coverage/*|target/*|*.o|*.obj|*.exe|*.dll|*.so|*.dylib|*.class|*.pdb|*.ilk|*.log)
+      fail "staged generated or local artifact is forbidden: $path"
+      ;;
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx)
+      fail "staged secret or environment file is forbidden: $path"
+      ;;
+  esac
+done
+
+deleted_paths="$(printf '%s\n' "$staged_status" | awk '$1 ~ /^D/ {print substr($0, index($0,$2))}')"
+if [ -n "$deleted_paths" ]; then
+  state_task="$(sed -n 's/^Current task: //p' .agent/STATE.md 2>/dev/null | head -n 1)"
+  [ -n "$state_task" ] && [ "$state_task" != "none" ] || fail "deletions are staged but .agent/STATE.md has no current task"
+
+  task_file="$(printf '%s\n' "$staged_names" | grep -E '^\.agent/tasks/(ready|doing)/T[0-9]+-.*\.md$' | tail -n 1 || true)"
+  if [ -z "$task_file" ]; then
+    task_id="$(printf '%s\n' "$state_task" | awk '{print $1}')"
+    task_file="$(find .agent/tasks/ready .agent/tasks/doing -maxdepth 1 -type f -name "${task_id}-*.md" 2>/dev/null | head -n 1 || true)"
+  fi
+  [ -n "$task_file" ] || fail "deletions are staged but no active task file was found"
+
+  while IFS= read -r deleted; do
+    [ -z "$deleted" ] && continue
+    grep -F -- "- \`$deleted\`" "$task_file" >/dev/null 2>&1 || fail "deletion is not explicitly permitted by active task: $deleted"
+  done <<EOF_DELETED
+$deleted_paths
+EOF_DELETED
+fi
+
+if printf '%s\n' "$staged_names" | grep -qv '^\.agent/'; then
+  printf '%s\n' "$staged_names" | grep -qx '.agent/RUNLOG.md' || fail "non-agent files are staged but .agent/RUNLOG.md is not staged"
+  printf '%s\n' "$staged_names" | grep -qx '.agent/STATE.md' || fail "non-agent files are staged but .agent/STATE.md is not staged"
+fi
+
+if printf '%s\n' "$staged_names" | grep -q '^\.agent/policies/GIT_POLICY\.md$'; then
+  printf '%s\n' "$staged_names" | grep -qx '.agent/RUNLOG.md' || fail "Git policy changed without staged RUNLOG update"
+fi
+
+if printf '%s\n' "$staged_names" | grep -q '^\.githooks/'; then
+  printf '%s\n' "$staged_names" | grep -qx '.agent/policies/GIT_POLICY.md' || warn "hook changed without staged Git policy update"
+  printf '%s\n' "$staged_names" | grep -qx '.agent/RUNLOG.md' || fail "hook changed without staged RUNLOG update"
+fi
+
+exit 0

@@ -203,3 +203,119 @@ Result:
 Notes:
 - No `git push` was run.
 - Commit hash is recorded by `git log --oneline -1` after commit creation.
+
+### 2026-05-15 - T014 archive-spec-kit-notes
+
+Status: DONE
+
+Modified files:
+- `.agent/history/research/README.md`
+- `.agent/history/research/spec-kit-analysis-20260515.md`
+- `.agent/RUNLOG.md`
+- `.agent/HANDOFF.md`
+- `.agent/STATE.md`
+- `.agent/batches/ready/batch-014-archive-spec-kit-notes.md`
+- `.agent/tasks/ready/T014-archive-spec-kit-notes.md`
+
+Deleted files:
+- `prompt.md`
+
+Checks run:
+- `git status --short`
+- `git diff --stat`
+- `git diff -- .agent/history/research/README.md .agent/history/research/spec-kit-analysis-20260515.md prompt.md`
+- `git diff -- .agent/RUNLOG.md .agent/STATE.md`
+- `git diff -- .agent/batches/ready/batch-014-archive-spec-kit-notes.md .agent/tasks/ready/T014-archive-spec-kit-notes.md`
+- `git diff -- .agent/history/research/spec-kit-analysis-20260515.md .agent/RUNLOG.md`
+- `Select-String -Path .agent/history/research/spec-kit-analysis-20260515.md -Pattern '^## 分项对比|^### 主问题|^\| 维度|^## 你的仓库目前'`
+- `Test-Path prompt.md`
+- `Test-Path .agent/history/research/spec-kit-analysis-20260515.md`
+- `rg "Spec Kit|iota-agnt01|execution governance" .agent/history/research/spec-kit-analysis-20260515.md`
+
+Result:
+- Archived root `prompt.md` to `.agent/history/research/spec-kit-analysis-20260515.md`.
+- Added `.agent/history/research/README.md`.
+- Removed root `prompt.md`.
+- Reformatted the archived Spec Kit comparison table into source-friendly sections.
+- Updated `.agent/HANDOFF.md` with the T014 pause/resume snapshot.
+- Did not implement Spec Kit integration or change active policy.
+
+Notes:
+- This research note is reference material only until a later task promotes decisions into active docs or policies.
+- No checkpoint commit was created because the user requested an archive only.
+
+### 2026-05-16 - unscoped git-policy hook request
+
+Status: BLOCKED
+
+Modified files:
+- `.agent/BLOCKERS.md`
+- `.agent/RUNLOG.md`
+
+Checks run:
+- `Get-Content .agent/RULES.md`
+- `Get-Content .agent/STOP_CONDITIONS.md`
+- `Get-Content .agent/policies/GIT_POLICY.md`
+- `Get-Content .agent/SKILLS.md`
+- `Get-Content .agent/AI_REVIEW.md`
+- `Get-Content .agent/METAPLAN.md`
+- `Get-Content .agent/INDEX.md`
+- `Get-Content .agent/STATE.md`
+- `Get-Content .agent/batches/ready/batch-014-archive-spec-kit-notes.md`
+- `git status --short`
+
+Result:
+- Did not create a Git hook because the active batch is already `DONE` and there is no current task authorizing new hook or policy changes.
+- Recorded the scope blocker in `.agent/BLOCKERS.md`.
+
+Notes:
+- A future task should explicitly decide whether the hook is repository-tracked under `.githooks/`, whether local `core.hooksPath` setup is allowed, and which Git policy checks must block staging or committing.
+
+### 2026-05-16 - T015 enforce-git-policy-hooks
+
+Status: DONE
+
+Modified files:
+- `.githooks/README.md`
+- `.githooks/commit-msg`
+- `.githooks/pre-commit`
+- `.githooks/pre-push`
+- `.agent/policies/GIT_POLICY.md`
+- `.agent/BLOCKERS.md`
+- `.agent/RUNLOG.md`
+- `.agent/HANDOFF.md`
+- `.agent/STATE.md`
+- `.agent/reports/ai-review-20260516-batch-015.md`
+- `.agent/batches/ready/batch-015-enforce-git-policy-hooks.md`
+- `.agent/tasks/ready/T015-enforce-git-policy-hooks.md`
+
+Checks run:
+- `git config core.hooksPath .githooks`
+- `git config core.hooksPath`
+- `sh .githooks/pre-commit` failed because `sh` is not on the PowerShell PATH.
+- `sh .githooks/commit-msg .git/COMMIT_EDITMSG` failed because `sh` is not on the PowerShell PATH.
+- `Get-Command bash -ErrorAction SilentlyContinue`
+- `Get-Command sh -ErrorAction SilentlyContinue`
+- `where.exe git`
+- `Test-Path D:\Git\bin\sh.exe`
+- `Test-Path D:\Git\usr\bin\sh.exe`
+- `Get-ChildItem D:\Git -Recurse -Filter sh.exe -ErrorAction SilentlyContinue`
+- `D:\Git\bin\sh.exe .githooks/pre-commit`
+- `D:\Git\bin\sh.exe .githooks/commit-msg .git/COMMIT_EDITMSG`
+- `D:\Git\bin\sh.exe .githooks/pre-push` returned exit code 1 as expected.
+- `git update-index --chmod=+x .githooks/pre-commit .githooks/commit-msg .githooks/pre-push`
+- `git status --short`
+- `git diff --stat`
+- Created `.agent/reports/ai-review-20260516-batch-015.md`
+
+Result:
+- Added tracked `.githooks/` hook files for `pre-commit`, `commit-msg`, and `pre-push`.
+- Updated `.agent/policies/GIT_POLICY.md` so accepting the policy includes activating `.githooks` via `git config core.hooksPath .githooks`.
+- Activated `core.hooksPath` in the local repository.
+- Marked the earlier unscoped Git hook blocker resolved by explicit T015 activation.
+- Created batch AI review report with `pass-with-notes` outcome.
+- Marked tracked Git hook files executable in the index before checkpoint commit.
+
+Notes:
+- No dependency installation or network access was used.
+- No checkpoint commit was created in this step.
